@@ -15,6 +15,18 @@ class ApplicationController < ActionController::API
     end
   end
 
+  def optional_authenticate_user!
+    header = request.headers["Authorization"]
+    token = header&.split(" ")&.last
+
+    begin
+      decoded = JWT.decode(token, Rails.application.secret_key_base, true, algorithm: "HS256")
+      @current_user = User.find(decoded[0]["user_id"])
+    rescue JWT::DecodeError, ActiveRecord::RecordNotFound
+      @current_user = nil
+    end
+  end
+
   def current_user
     @current_user
   end

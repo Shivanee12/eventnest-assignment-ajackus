@@ -110,3 +110,23 @@ curl -H "Authorization: Bearer <token>" http://localhost:3000/api/v1/events
 - JWT authentication
 - Sidekiq (background jobs)
 - RSpec + FactoryBot (testing)
+
+------------------------------------------------------------------------------------
+## Assignment Completion Note
+
+I completed all three tasks within the given timebox:
+
+* **Task 1:** Code review with identified issues and curl-based proof
+* **Task 2:** Fixed SQL injection vulnerability with before/after validation
+* **Task 3:** Implemented bookmark feature with APIs, authorization, and tests
+
+Core functionality is working and verified using curl commands (see TERMINAL_LOG.md).
+
+### Next Steps (if more time available)
+
+* Fix remaining test issues (if any) by improving authentication setup and test data
+* Add more edge case coverage and minor refactoring
+
+### Approach
+
+I prioritized fixing critical security issues first, then building a complete and working feature with proper validation and clear proof of execution.

@@ -83,6 +83,50 @@ RSpec.describe Api::V1::EventsController, type: :request do
     end
   end
 
+  describe "GET /api/v1/events/:id" do
+    let(:event) { create(:event, user: organizer) }
+
+    it "returns event details" do
+      get "/api/v1/events/#{event.id}"
+
+      expect(response).to have_http_status(:ok)
+      data = JSON.parse(response.body)
+      expect(data["id"]).to eq(event.id)
+      expect(data["title"]).to eq(event.title)
+    end
+
+    it "includes bookmark count for organizer" do
+      create(:bookmark, event: event)
+      create(:bookmark, event: event)
+
+      get "/api/v1/events/#{event.id}", headers: auth_headers(organizer)
+
+      expect(response).to have_http_status(:ok)
+      data = JSON.parse(response.body)
+      expect(data["bookmark_count"]).to eq(2)
+    end
+
+    it "does not include bookmark count for non-organizer" do
+      create(:bookmark, event: event)
+
+      get "/api/v1/events/#{event.id}", headers: auth_headers(attendee)
+
+      expect(response).to have_http_status(:ok)
+      data = JSON.parse(response.body)
+      expect(data).not_to have_key("bookmark_count")
+    end
+
+    it "does not include bookmark count for unauthenticated user" do
+      create(:bookmark, event: event)
+
+      get "/api/v1/events/#{event.id}"
+
+      expect(response).to have_http_status(:ok)
+      data = JSON.parse(response.body)
+      expect(data).not_to have_key("bookmark_count")
+    end
+  end
+
   describe "POST /api/v1/events" do
     it "creates an event" do
       event_params = {

@@ -6,6 +6,7 @@ Rails.application.routes.draw do
 
       resources :events do
         resources :ticket_tiers, only: [:index, :create, :update, :destroy]
+        resource :bookmark, only: [:create, :destroy]
       end
 
       resources :orders, only: [:index, :show, :create] do
@@ -13,6 +14,8 @@ Rails.application.routes.draw do
           post :cancel
         end
       end
+
+      resources :bookmarks, only: [:index]
     end
   end
 end
